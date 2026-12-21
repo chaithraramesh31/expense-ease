@@ -1,0 +1,42 @@
+export const transactions = [
+  {
+    id: 1,
+    title: "Monthly Salary",
+    category: "Income",
+    date: "Dec 15, 2026",
+    amount: 45000,
+    type: "income",
+  },
+  {
+    id: 2,
+    title: "Grocery Shopping",
+    category: "Food",
+    date: "Dec 14, 2026",
+    amount: 2500,
+    type: "expense",
+  },
+  {
+    id: 3,
+    title: "Electricity Bill",
+    category: "Bills",
+    date: "Dec 12, 2026",
+    amount: 1200,
+    type: "expense",
+  },
+  {
+    id: 4,
+    title: "Shopping",
+    category: "Shopping",
+    date: "Dec 10, 2026",
+    amount: 3000,
+    type: "expense",
+  },
+  {
+    id: 5,
+    title: "Freelance Project",
+    category: "Income",
+    date: "Dec 08, 2026",
+    amount: 10000,
+    type: "income",
+  },
+];
