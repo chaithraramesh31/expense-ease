@@ -1,7 +1,9 @@
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
-import { transactions } from "../data/transactions";
+import { useSelector } from "react-redux";
 
 const RecentTransactions = () => {
+  const transactions = useSelector((state) => state.transactions.transactions);
+  
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-6">
       <div className="flex justify-between items-center mb-6">
