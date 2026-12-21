@@ -1,6 +1,6 @@
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
-// import Dashboard from "./pages/Dashboard";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
@@ -16,9 +16,9 @@ function App() {
 
         <Header />
 
-        {/* <div className="p-4 sm:p-6 lg:p-8">
+        <div className="p-4 sm:p-6 lg:p-8">
           <Dashboard />
-        </div> */}
+        </div>
 
       </main>
 

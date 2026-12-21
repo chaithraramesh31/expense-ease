@@ -1,0 +1,68 @@
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { transactions } from "../data/transactions";
+
+const RecentTransactions = () => {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 p-6">
+      <div className="flex justify-between items-center mb-6">
+        <h3 className="text-lg font-semibold text-slate-800">
+          Recent Transactions
+        </h3>
+
+        <button className="text-sm text-indigo-600 font-medium">
+          View All
+        </button>
+      </div>
+
+      <div className="space-y-5">
+        {transactions.map((transaction) => {
+          const isIncome = transaction.type === "income";
+
+          return (
+            <div
+              key={transaction.id}
+              className="flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className={`p-3 rounded-full ${
+                    isIncome
+                      ? "bg-green-50 text-green-600"
+                      : "bg-red-50 text-red-500"
+                  }`}
+                >
+                  {isIncome ? (
+                    <ArrowDownLeft size={20} />
+                  ) : (
+                    <ArrowUpRight size={20} />
+                  )}
+                </div>
+
+                <div>
+                  <p className="font-medium text-sm text-slate-800">
+                    {transaction.title}
+                  </p>
+
+                  <p className="text-xs text-slate-400 mt-1">
+                    {transaction.category} · {transaction.date}
+                  </p>
+                </div>
+              </div>
+
+              <p
+                className={`font-semibold text-sm whitespace-nowrap ${
+                  isIncome ? "text-green-600" : "text-red-500"
+                }`}
+              >
+                {isIncome ? "+" : "-"}₹
+                {transaction.amount.toLocaleString("en-IN")}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default RecentTransactions;
