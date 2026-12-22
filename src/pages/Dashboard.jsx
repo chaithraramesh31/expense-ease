@@ -13,6 +13,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import { useSelector, useDispatch } from "react-redux";
+import { addTransaction } from "../features/transactions/transactionSlice";
 import SummaryCard from "../components/SummaryCard";
 import RecentTransactions from "../components/RecentTransactions";
 
@@ -26,6 +28,37 @@ const chartData = [
 ];
 
 const Dashboard = () => {
+  const dispatch = useDispatch();
+
+  const handleAddTransaction = () => {
+    const newTransaction = {
+      id: crypto.randomUUID(),
+      title: "Coffee",
+      category: "Food",
+      date: "Dec 21, 2026",
+      amount: 150,
+      type: "expense",
+    }
+
+    dispatch(addTransaction(newTransaction));
+  }
+
+  const transactions = useSelector((state) => state.transactions.transactions);
+
+  const totalIncome = transactions
+    .filter((transaction) => transaction.type === "income")
+    .reduce((total, transaction) => {
+      return total + transaction.amount;
+    }, 0);
+
+  const totalExpenses = transactions
+    .filter((transaction) => transaction.type === "expense")
+    .reduce((total, transaction) => {
+      return total + transaction.amount;
+    }, 0);
+
+  const totalBalance = totalIncome - totalExpenses;
+
   return (
     <div className="space-y-8">
 
@@ -34,21 +67,21 @@ const Dashboard = () => {
 
         <SummaryCard
           title="Total Balance"
-          amount="₹26,500"
+          amount={`₹${totalBalance.toLocaleString("en-IN")}`}
           icon={Wallet}
           color="bg-indigo-50 text-indigo-600"
         />
 
         <SummaryCard
           title="Total Income"
-          amount="₹55,000"
+          amount={`₹${totalIncome.toLocaleString("en-IN")}`}
           icon={TrendingUp}
           color="bg-green-50 text-green-600"
         />
 
         <SummaryCard
           title="Total Expenses"
-          amount="₹28,500"
+          amount={`₹${totalExpenses.toLocaleString("en-IN")}`}
           icon={TrendingDown}
           color="bg-red-50 text-red-500"
         />
@@ -83,6 +116,13 @@ const Dashboard = () => {
         </div>
 
       </div>
+
+      <button
+        onClick={handleAddTransaction}
+        className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
+      >
+        Add Sample Transaction
+      </button>
 
       {/* Recent Transactions */}
       <RecentTransactions />
