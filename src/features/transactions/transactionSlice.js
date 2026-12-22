@@ -11,10 +11,13 @@ const transactionSlice = createSlice({
   reducers: {
     addTransaction: (state, action) => {
       state.transactions.unshift(action.payload);
+    },
+    clearTransactions: (state) => {
+      state.transactions = [];
     }
   }
 });
 
-export const { addTransaction } = transactionSlice.actions;
+export const { addTransaction, clearTransactions } = transactionSlice.actions;
 
 export default transactionSlice.reducer;
