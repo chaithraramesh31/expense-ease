@@ -46,7 +46,14 @@ const RecentTransactions = () => {
                   </p>
 
                   <p className="text-xs text-slate-400 mt-1">
-                    {transaction.category} · {transaction.date}
+                    {transaction.category} · {" "}
+                    {new Date(
+                      `${transaction.date}T00:00:00`
+                    ).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
                   </p>
                 </div>
               </div>
