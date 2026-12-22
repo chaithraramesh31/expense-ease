@@ -13,8 +13,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import { useSelector, useDispatch } from "react-redux";
-import { addTransaction, clearTransactions } from "../features/transactions/transactionSlice";
+import { useSelector } from "react-redux";
 import SummaryCard from "../components/SummaryCard";
 import RecentTransactions from "../components/RecentTransactions";
 
@@ -28,38 +27,6 @@ const chartData = [
 ];
 
 const Dashboard = () => {
-  const dispatch = useDispatch();
-
-  const handleAddTransaction = () => {
-    const newTransaction = {
-      id: crypto.randomUUID(),
-      title: "Coffee",
-      category: "Food",
-      date: "Dec 21, 2026",
-      amount: 150,
-      type: "expense",
-    }
-
-    dispatch(addTransaction(newTransaction));
-  }
-
-  const handleAddTransaction2 = () => {
-    const newTransaction = {
-      id: crypto.randomUUID(),
-      title: "Upwork Income",
-      category: "Income",
-      date: "Dec 22, 2026",
-      amount: 15000,
-      type: "income",
-    }
-
-    dispatch(addTransaction(newTransaction));
-  }
-
-  const handleClearTransactions = () => {
-    dispatch(clearTransactions());
-  }
-
   const transactions = useSelector((state) => state.transactions.transactions);
 
   const totalIncome = transactions
@@ -75,11 +42,6 @@ const Dashboard = () => {
     }, 0);
 
   const totalBalance = totalIncome - totalExpenses;
-
-  const totalTransactions = transactions
-  .reduce((total) => {
-    return total + 1;
-  }, 0)
 
   return (
     <div className="space-y-8">
@@ -137,33 +99,6 @@ const Dashboard = () => {
           </ResponsiveContainer>
         </div>
 
-      </div>
-
-      <div className="flex items-center gap-4">
-        <button
-          onClick={handleAddTransaction}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-        >
-          Add Sample Transaction
-        </button>
-
-        <button
-          onClick={handleAddTransaction2}
-          className="bg-white text-indigo-600 border border-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 hover:text-white"
-        >
-          Add Income Transaction
-        </button>
-
-        <h3 className="text-lg font-semibold text-indigo-600">
-          Total Transactions: {totalTransactions}
-        </h3>
-
-        <button
-          onClick={handleClearTransactions}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-        >
-          Clear Transactions
-        </button>
       </div>
 
       {/* Recent Transactions */}
