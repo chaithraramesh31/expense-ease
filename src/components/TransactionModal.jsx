@@ -27,12 +27,15 @@ const TransactionModal = ({ onClose }) => {
   const dispatch = useDispatch();
   const dialogRef = useRef(null);
 
+  const today = new Date().toLocaleDateString("en-CA");
+
   const [formData, setFormData] = useState({
     title: "",
+    description: "",
     amount: "",
     type: "expense",
     category: "Food",
-    date: "",
+    date: today,
   });
 
   const [error, setError] = useState("");
@@ -98,6 +101,7 @@ const TransactionModal = ({ onClose }) => {
       ...formData,
       id: crypto.randomUUID(),
       title: formData.title.trim(),
+      description: formData.description.trim(),
       amount: amount,
     };
 
@@ -193,6 +197,26 @@ const TransactionModal = ({ onClose }) => {
           />
         </div>
 
+        {/* Description */}
+        <div>
+          <label
+            htmlFor="description"
+            className="block text-sm font-medium text-slate-700 mb-2"
+          >
+            Description
+          </label>
+
+          <textarea
+            id="description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            placeholder="Add additional description if any"
+            rows={4}
+            className="w-full border border-slate-300 rounded-lg px-3 py-2.5 outline-none focus:border-indigo-500"
+          />
+        </div>
+
         {/* Amount */}
         <div>
           <label
@@ -282,7 +306,7 @@ const TransactionModal = ({ onClose }) => {
             type="submit"
             className="flex-1 bg-indigo-600 text-white rounded-lg py-2.5 hover:bg-indigo-700"
           >
-            Add Transaction
+            {formData.type === 'expense' ? "Add Expense" : "Add Income"}
           </button>
         </div>
       </form>
