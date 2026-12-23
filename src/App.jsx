@@ -18,9 +18,9 @@ function App() {
   const [modal, setModal] = useState(null);
 
   const pageTitle =
-    location.pathname === "/"
-      ? "Dashboard"
-      : location.pathname;
+    location.pathname === "/transactions"
+      ? "Transactions"
+      : "Dashboard";
 
   const handleAddTransaction = () => {
     setModal({
@@ -39,28 +39,52 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
 
       {/* Sidebar */}
-      <div className="hidden lg:block">
+      <div className="shrink-0">
         <Sidebar />
       </div>
 
       {/* Main Content */}
       <main className="flex-1 min-w-0">
 
-        <Header title="Dashboard" onAddTransaction={() => setIsModalOpen(true)} />
+        <Header
+          title={pageTitle}
+          onAddTransaction={handleAddTransaction}
+        />
 
         <div className="p-4 sm:p-6 lg:p-8">
-          <Dashboard />
-        </div>
 
+          <Routes>
+            <Route
+              path="/"
+              element={<Dashboard />}
+            />
+
+            <Route
+              path="/transactions"
+              element={
+                <Transactions
+                  onEdit={handleEditTransaction}
+                />
+              }
+            />
+
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
+            />
+          </Routes>
+
+        </div>
       </main>
 
-      {/* Transaction Modal */}
-      {isModalOpen && (
+      {/* Add / Edit Transaction Modal */}
+      {modal && (
         <TransactionModal
-          onClose={() => setIsModalOpen(false)}
+          transaction={modal.transaction}
+          onClose={closeModal}
         />
       )}
 
