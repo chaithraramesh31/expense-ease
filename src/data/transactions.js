@@ -2,7 +2,7 @@ export const transactions = [
   {
     id: 1,
     title: "Monthly Salary",
-    category: "Income",
+    category: "Salary",
     date: "2026-12-15",
     amount: 45000,
     type: "income",
@@ -34,7 +34,7 @@ export const transactions = [
   {
     id: 5,
     title: "Freelance Project",
-    category: "Income",
+    category: "Freelance",
     date: "2026-12-08",
     amount: 10000,
     type: "income",

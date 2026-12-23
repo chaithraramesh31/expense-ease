@@ -1,15 +1,18 @@
 import { Bell, Plus } from "lucide-react";
 
-const Header = ({ onAddTransaction }) => {
+const Header = ({ title, onAddTransaction }) => {
   return (
     <header className="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between">
       <div>
         <h2 className="text-xl font-semibold text-slate-800">
-          Dashboard
+          {title}
         </h2>
 
         <p className="text-sm text-slate-500">
-          Welcome back! Here's your financial overview.
+          {title === "Dashboard"
+            ? "Welcome back! Here's your financial overview."
+            : "Manage your income and expenses"
+          }
         </p>
       </div>
 

@@ -1,3 +1,4 @@
+import { isAction } from "@reduxjs/toolkit";
 import {
   LayoutDashboard,
   ArrowLeftRight,
@@ -6,27 +7,19 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { NavLink } from "react-router-dom";
+
 const Sidebar = () => {
   const menuItems = [
     {
       name: "Dashboard",
       icon: LayoutDashboard,
-      active: true,
+      path: "/"
     },
     {
       name: "Transactions",
       icon: ArrowLeftRight,
-      active: false,
-    },
-    {
-      name: "Reports",
-      icon: ChartPie,
-      active: false,
-    },
-    {
-      name: "Settings",
-      icon: Settings,
-      active: false,
+      path: "/transactions"
     },
   ];
 
@@ -49,17 +42,19 @@ const Sidebar = () => {
           const Icon = item.icon;
 
           return (
-            <button
+            <NavLink
               key={item.name}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                item.active
+              to={item.path}
+              end={item.path === "/"}
+              className={({ isActive }) => `w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
+                isActive
                   ? "bg-indigo-50 text-indigo-600"
                   : "text-slate-500 hover:bg-slate-50"
               }`}
             >
               <Icon size={19} />
               {item.name}
-            </button>
+            </NavLink>
           );
         })}
       </nav>

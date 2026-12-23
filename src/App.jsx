@@ -19,7 +19,7 @@ function App() {
       {/* Main Content */}
       <main className="flex-1 min-w-0">
 
-        <Header onAddTransaction={() => setIsModalOpen(true)} />
+        <Header title="Dashboard" onAddTransaction={() => setIsModalOpen(true)} />
 
         <div className="p-4 sm:p-6 lg:p-8">
           <Dashboard />

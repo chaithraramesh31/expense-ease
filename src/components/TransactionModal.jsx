@@ -1,41 +1,24 @@
 import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { useDispatch } from "react-redux";
-import { addTransaction } from "../features/transactions/transactionSlice";
+import { addTransaction, updateTransaction } from "../features/transactions/transactionSlice";
+import { categories } from "../data/categories";
 
-const categories = {
-  income: [
-    "Salary",
-    "Freelance",
-    "Business",
-    "Investment",
-    "Other",
-  ],
-
-  expense: [
-    "Food",
-    "Shopping",
-    "Travel",
-    "Bills",
-    "Entertainment",
-    "Health",
-    "Other",
-  ],
-};
-
-const TransactionModal = ({ onClose }) => {
+const TransactionModal = ({ onClose, transaction = null }) => {
   const dispatch = useDispatch();
   const dialogRef = useRef(null);
+
+  const isEditMode = transaction !==null;
 
   const today = new Date().toLocaleDateString("en-CA");
 
   const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    amount: "",
-    type: "expense",
-    category: "Food",
-    date: today,
+    title: transaction?.title ?? "",
+    description: transaction?.description ?? "",
+    amount: transaction ? String(transaction.amount) : "",
+    type: transaction?.type ?? "expense",
+    category: transaction?.category ?? "Food",
+    date: transaction?.date ?? today,
   });
 
   const [error, setError] = useState("");
@@ -97,15 +80,19 @@ const TransactionModal = ({ onClose }) => {
       return;
     }
 
-    const newTransaction = {
+    const transactionData = {
       ...formData,
-      id: crypto.randomUUID(),
+      id: transaction?.id ?? crypto.randomUUID(),
       title: formData.title.trim(),
       description: formData.description.trim(),
       amount: amount,
     };
 
-    dispatch(addTransaction(newTransaction));
+    if(isEditMode) {
+      dispatch(updateTransaction(transactionData));
+    } else {
+      dispatch(addTransaction(transactionData));
+    }
 
     onClose();
   };
@@ -126,7 +113,7 @@ const TransactionModal = ({ onClose }) => {
           id="transaction-modal-title"
           className="text-xl font-semibold text-slate-800"
         >
-          Add Transaction
+          {isEditMode ? "Edit Transaction" : "Add Transaction"}
         </h2>
 
         <button
@@ -306,7 +293,7 @@ const TransactionModal = ({ onClose }) => {
             type="submit"
             className="flex-1 bg-indigo-600 text-white rounded-lg py-2.5 hover:bg-indigo-700"
           >
-            {formData.type === 'expense' ? "Add Expense" : "Add Income"}
+            {isEditMode ? "Save Transaction" : formData.type === "expense" ? "Add Expense" : "Add Income"}
           </button>
         </div>
       </form>
