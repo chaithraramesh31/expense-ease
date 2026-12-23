@@ -1,8 +1,13 @@
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 const RecentTransactions = () => {
   const transactions = useSelector((state) => state.transactions.transactions);
+
+  const recentTransactions = [...transactions]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 5);
   
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-6">
@@ -11,13 +16,13 @@ const RecentTransactions = () => {
           Recent Transactions
         </h3>
 
-        <button className="text-sm text-indigo-600 font-medium">
+        <Link to="/transactions" className="text-sm text-indigo-600 font-medium">
           View All
-        </button>
+        </Link>
       </div>
 
       <div className="space-y-5">
-        {transactions.map((transaction) => {
+        {recentTransactions.map((transaction) => {
           const isIncome = transaction.type === "income";
 
           return (
