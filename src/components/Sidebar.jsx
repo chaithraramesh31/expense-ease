@@ -1,9 +1,6 @@
-import { isAction } from "@reduxjs/toolkit";
 import {
   LayoutDashboard,
   ArrowLeftRight,
-  ChartPie,
-  Settings,
   Wallet,
 } from "lucide-react";
 
