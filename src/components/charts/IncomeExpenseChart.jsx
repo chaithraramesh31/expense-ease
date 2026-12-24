@@ -12,10 +12,16 @@ import {
 const IncomeExpenseChart = ({
   totalIncome,
   totalExpenses,
+  selectedMonth,
 }) => {
+
+  const month = new Date(`${selectedMonth}-01T00:00:00`).toLocaleDateString("en-US", {
+    month: "long",
+  })
+
   const chartData = [
     {
-      period: "Selected Month",
+      period: month,
       income: totalIncome,
       expenses: totalExpenses,
     },

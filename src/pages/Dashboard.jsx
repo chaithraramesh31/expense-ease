@@ -106,6 +106,7 @@ const Dashboard = () => {
           amount={formatCurrency(totalBalance)}
           icon={Wallet}
           color="bg-indigo-50 text-indigo-600"
+          selectedMonth={selectedMonth}
         />
 
         <SummaryCard
@@ -113,6 +114,7 @@ const Dashboard = () => {
           amount={formatCurrency(totalIncome)}
           icon={TrendingUp}
           color="bg-green-50 text-green-600"
+          selectedMonth={selectedMonth}
         />
 
         <SummaryCard
@@ -120,6 +122,7 @@ const Dashboard = () => {
           amount={formatCurrency(totalExpenses)}
           icon={TrendingDown}
           color="bg-red-50 text-red-500"
+          selectedMonth={selectedMonth}
         />
 
       </div>
@@ -137,6 +140,7 @@ const Dashboard = () => {
         <IncomeExpenseChart
           totalIncome={totalIncome}
           totalExpenses={totalExpenses}
+          selectedMonth = {selectedMonth}
         />
 
       </div>
