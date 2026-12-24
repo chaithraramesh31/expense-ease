@@ -1,9 +1,9 @@
 import {
   LayoutDashboard,
   ArrowLeftRight,
-  Wallet,
 } from "lucide-react";
 
+import ExpenseEaseLogo from "/expense-ease-logo.png";
 import { NavLink } from "react-router-dom";
 
 const Sidebar = () => {
@@ -23,10 +23,12 @@ const Sidebar = () => {
   return (
     <aside className="w-full lg:w-64 lg:min-h-screen bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-3 sm:p-5">
       {/* Logo */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="bg-indigo-600 p-2 rounded-lg">
-          <Wallet className="text-white" size={22} />
-        </div>
+      <div className="flex items-center gap-3 mb-6 lg:mb-10">
+        <img
+          src={ExpenseEaseLogo}
+          alt="Expense Ease Logo"
+          className="w-10 h-10 object-contain shrink-0"
+        />
 
         <h1 className="text-xl font-bold text-slate-800">
           ExpenseEase
