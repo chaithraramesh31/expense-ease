@@ -1,16 +1,98 @@
-# React + Vite
+# ExpenseEase – Personal Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ExpenseEase is a responsive personal finance application built with React, Redux Toolkit and Tailwind CSS.
 
-Currently, two official plugins are available:
+It allows users to manage income and expenses, track monthly spending and visualize financial data through
+interactive charts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Demo
 
-## React Compiler
+[View Live Application](https://expense-ease-tracker.vercel.app/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Add, edit and delete income and expense transactions
+- Search transactions by title and category
+- Filter transactions by type and category
+- Sort transactions by date and amount
+- Monthly income, expenses and balance overview
+- Expense breakdown by category
+- Six-month expense history
+- Income vs. expense comparison
+- LocalStorage data persistence
+- Responsive mobile and desktop layouts
+- Automated unit tests for Redux reducers and selectors
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+- React JS
+- Redux Toolkit
+- React Router
+- Tailwind CSS
+- Recharts
+- Lucide React
+- Vitest
+- Vite
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](docs/dashboard.png)
+
+### Transactions
+
+![Transactions](docs/transactions.png)
+
+### Add Transaction
+
+![Add Transaction](docs/add-transaction.png)
+
+### Mobile View
+
+![Mobile View](docs/mobile.png)
+
+## Getting Started
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Running Tests
+
+```bash
+npm test
+```
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+## Data Persistence
+
+Transaction data is stored locally in the browser using localStorage.
+
+The application does not currently require a backend, database or user authentication.
+
+## Future Enhancements
+
+- User authentication
+- REST API and database integration
+- Budget management
+- Recurring transactions
+- CSV and PDF export
+- Cloud data synchronization
+
+## Author
+
+Chaithra R
