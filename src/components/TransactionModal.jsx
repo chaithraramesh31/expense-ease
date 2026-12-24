@@ -105,7 +105,7 @@ const TransactionModal = ({ onClose, transaction = null }) => {
         event.preventDefault();
         onClose();
       }}
-      className="fixed inset-0 m-auto w-[92%] max-w-md max-h-[90vh] overflow-y-auto rounded-xl bg-white p-6 shadow-xl backdrop:bg-black/40"
+      className="fixed inset-0 m-auto w-[92%] max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white p-4 sm:p-6 shadow-xl backdrop:bg-black/40"
     >
       {/* Modal Header */}
       <div className="flex items-center justify-between mb-6">

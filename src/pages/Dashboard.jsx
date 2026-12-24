@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 
 import {
@@ -42,7 +42,14 @@ const formatCurrency = (amount) => {
 
 const Dashboard = () => {
   const [selectedMonth, setSelectedMonth] =
-    useState(getCurrentMonth);
+    useState(localStorage.getItem("expense-ease-selected-month") || getCurrentMonth);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "expense-ease-selected-month",
+      selectedMonth
+    );
+  }, [selectedMonth]);  
 
   const transactions = useSelector((state) =>
     selectMonthlyTransactions(state, selectedMonth)

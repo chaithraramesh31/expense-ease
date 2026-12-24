@@ -1,4 +1,5 @@
 import { Search, Pencil, Trash2 } from "lucide-react";
+import TransactionMobileList from "./TransactionMobileList";
 
 const TransactionTable = ({filteredTransactions, transactions, onEdit, setTransactionToDelete}) => {
   const formatDate = (date) => {
@@ -45,99 +46,108 @@ const TransactionTable = ({filteredTransactions, transactions, onEdit, setTransa
 
       ) : (
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] text-sm text-left">
+        <>
+          <TransactionMobileList
+            transactions={filteredTransactions}
+            onEdit={onEdit}
+            onDelete={setTransactionToDelete}
+            formatDate={formatDate}
+          />
 
-            <thead className="bg-slate-50 text-slate-500">
-              <tr>
-                <th className="px-5 py-4">Title</th>
-                <th className="px-5 py-4">Category</th>
-                <th className="px-5 py-4">Type</th>
-                <th className="px-5 py-4">Date</th>
-                <th className="px-5 py-4">Amount</th>
-                <th className="px-5 py-4 text-right">
-                  Actions
-                </th>
-              </tr>
-            </thead>
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full min-w-[700px] text-sm text-left">
 
-            <tbody className="divide-y divide-slate-100">
-              {filteredTransactions.map((transaction) => {
-                const isIncome =
-                  transaction.type === "income";
+              <thead className="bg-slate-50 text-slate-500">
+                <tr>
+                  <th className="px-5 py-4">Title</th>
+                  <th className="px-5 py-4">Category</th>
+                  <th className="px-5 py-4">Type</th>
+                  <th className="px-5 py-4">Date</th>
+                  <th className="px-5 py-4">Amount</th>
+                  <th className="px-5 py-4 text-right">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
 
-                return (
-                  <tr
-                    key={transaction.id}
-                    className="hover:bg-slate-50"
-                  >
-                    <td className="px-5 py-4 font-medium text-slate-800">
-                      {transaction.title}
-                    </td>
+              <tbody className="divide-y divide-slate-100">
+                {filteredTransactions.map((transaction) => {
+                  const isIncome =
+                    transaction.type === "income";
 
-                    <td className="px-5 py-4 text-slate-500">
-                      {transaction.category}
-                    </td>
+                  return (
+                    <tr
+                      key={transaction.id}
+                      className="hover:bg-slate-50"
+                    >
+                      <td className="px-5 py-4 font-medium text-slate-800">
+                        {transaction.title}
+                      </td>
 
-                    <td className="px-5 py-4">
-                      <span
-                        className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
+                      <td className="px-5 py-4 text-slate-500">
+                        {transaction.category}
+                      </td>
+
+                      <td className="px-5 py-4">
+                        <span
+                          className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
+                            isIncome
+                              ? "bg-green-50 text-green-600"
+                              : "bg-red-50 text-red-600"
+                          }`}
+                        >
+                          {transaction.type}
+                        </span>
+                      </td>
+
+                      <td className="px-5 py-4 whitespace-nowrap text-slate-500">
+                        {formatDate(transaction.date)}
+                      </td>
+
+                      <td
+                        className={`px-5 py-4 font-semibold whitespace-nowrap ${
                           isIncome
-                            ? "bg-green-50 text-green-600"
-                            : "bg-red-50 text-red-600"
+                            ? "text-green-600"
+                            : "text-red-600"
                         }`}
                       >
-                        {transaction.type}
-                      </span>
-                    </td>
+                        {isIncome ? "+" : "-"}₹
+                        {transaction.amount.toLocaleString("en-IN")}
+                      </td>
 
-                    <td className="px-5 py-4 whitespace-nowrap text-slate-500">
-                      {formatDate(transaction.date)}
-                    </td>
+                      <td className="px-5 py-4">
+                        <div className="flex justify-end gap-2">
 
-                    <td
-                      className={`px-5 py-4 font-semibold whitespace-nowrap ${
-                        isIncome
-                          ? "text-green-600"
-                          : "text-red-600"
-                      }`}
-                    >
-                      {isIncome ? "+" : "-"}₹
-                      {transaction.amount.toLocaleString("en-IN")}
-                    </td>
+                          {/* Edit */}
+                          <button
+                            onClick={() => onEdit(transaction)}
+                            className="p-2 rounded-lg text-indigo-600 hover:bg-indigo-50"
+                            aria-label={`Edit ${transaction.title}`}
+                          >
+                            <Pencil size={17} />
+                          </button>
 
-                    <td className="px-5 py-4">
-                      <div className="flex justify-end gap-2">
+                          {/* Delete */}
+                          <button
+                            onClick={() =>
+                              setTransactionToDelete(transaction)
+                            }
+                            className="p-2 rounded-lg text-red-600 hover:bg-red-50"
+                            aria-label={`Delete ${transaction.title}`}
+                          >
+                            <Trash2 size={17} />
+                          </button>
 
-                        {/* Edit */}
-                        <button
-                          onClick={() => onEdit(transaction)}
-                          className="p-2 rounded-lg text-indigo-600 hover:bg-indigo-50"
-                          aria-label={`Edit ${transaction.title}`}
-                        >
-                          <Pencil size={17} />
-                        </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
 
-                        {/* Delete */}
-                        <button
-                          onClick={() =>
-                            setTransactionToDelete(transaction)
-                          }
-                          className="p-2 rounded-lg text-red-600 hover:bg-red-50"
-                          aria-label={`Delete ${transaction.title}`}
-                        >
-                          <Trash2 size={17} />
-                        </button>
-
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-
-          </table>
-        </div>
+            </table>
+          </div>
+        </>
 
       )}
     </div>

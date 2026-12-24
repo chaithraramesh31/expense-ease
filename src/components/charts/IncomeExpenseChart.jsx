@@ -22,7 +22,7 @@ const IncomeExpenseChart = ({
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 min-w-0">
+    <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 min-w-0">
 
       <h3 className="text-lg font-semibold text-slate-800">
         Income vs. Expenses
@@ -37,7 +37,7 @@ const IncomeExpenseChart = ({
           No transactions recorded for this month.
         </div>
       ) : (
-        <div className="h-72 w-full">
+        <div className="h-60 sm:h-72 w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
 
@@ -67,7 +67,7 @@ const IncomeExpenseChart = ({
                 }
               />
 
-              <Legend />
+              <Legend  />
 
               <Bar
                 dataKey="income"

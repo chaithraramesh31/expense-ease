@@ -10,7 +10,7 @@ import {
 
 const MonthlyExpenseChart = ({ data }) => {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 min-w-0">
+    <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 min-w-0">
 
       <h3 className="text-lg font-semibold text-slate-800">
         Monthly Expense Overview
@@ -25,7 +25,7 @@ const MonthlyExpenseChart = ({ data }) => {
           No expenses recorded for this period.
         </div>
       ) : (
-        <div className="h-72 w-full">
+        <div className="h-60 sm:h-72 w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
 
@@ -37,7 +37,8 @@ const MonthlyExpenseChart = ({ data }) => {
 
               <XAxis
                 dataKey="month"
-                tick={{ fontSize: 12 }}
+                tick={{ fontSize: 11 }}
+                minTickGap={12}
                 axisLine={false}
                 tickLine={false}
               />

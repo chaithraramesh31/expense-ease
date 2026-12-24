@@ -17,7 +17,7 @@ const categoryColors = {
 };
 
 const CategoryExpenseChart = ({ data }) => {
-  const chartData = data.map((item, index) => {
+  const chartData = data.map((item) => {
     return {
       ...item,
       fill: categoryColors[item.category] || categoryColors.Other,
@@ -25,7 +25,7 @@ const CategoryExpenseChart = ({ data }) => {
   });
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 min-w-0">
+    <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 min-w-0">
 
       <h3 className="text-lg font-semibold text-slate-800">
         Expenses by Category
@@ -40,7 +40,7 @@ const CategoryExpenseChart = ({ data }) => {
           No expenses recorded for this month.
         </div>
       ) : (
-        <div className="h-72 w-full">
+        <div className="h-60 sm:h-72 w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
 
@@ -50,8 +50,8 @@ const CategoryExpenseChart = ({ data }) => {
                 nameKey="category"
                 cx="50%"
                 cy="45%"
-                innerRadius={55}
-                outerRadius={90}
+                innerRadius="45%"
+                outerRadius="75%"
                 paddingAngle={3}
               />
 

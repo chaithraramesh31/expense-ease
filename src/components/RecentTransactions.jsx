@@ -7,13 +7,13 @@ const RecentTransactions = ({ transactions}) => {
   .slice(0, 5);
   
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6">
+    <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
       <div className="flex justify-between items-center mb-6">
         <h3 className="text-lg font-semibold text-slate-800">
           Recent Transactions
         </h3>
 
-        <Link to="/transactions" className="text-sm text-indigo-600 font-medium">
+        <Link to="/transactions" className="text-sm text-indigo-600 font-medium shrink-0">
           View All
         </Link>
       </div>
@@ -34,16 +34,16 @@ const RecentTransactions = ({ transactions}) => {
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`p-3 rounded-full ${
+                  className={`p-1 sm:p-3 rounded-full ${
                     isIncome
                       ? "bg-green-50 text-green-600"
                       : "bg-red-50 text-red-500"
                   }`}
                 >
                   {isIncome ? (
-                    <ArrowDownLeft size={20} />
+                    <ArrowDownLeft size={18} />
                   ) : (
-                    <ArrowUpRight size={20} />
+                    <ArrowUpRight size={18} />
                   )}
                 </div>
 
