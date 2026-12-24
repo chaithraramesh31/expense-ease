@@ -21,7 +21,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="w-64 min-h-screen bg-white border-r border-slate-200 p-5">
+    <aside className="w-full lg:w-64 lg:min-h-screen bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-3 sm:p-5">
       {/* Logo */}
       <div className="flex items-center gap-3 mb-10">
         <div className="bg-indigo-600 p-2 rounded-lg">
@@ -34,7 +34,7 @@ const Sidebar = () => {
       </div>
 
       {/* Navigation */}
-      <nav className="space-y-2">
+      <nav className="grid grid-cols-2 gap-2 lg:flex lg:flex-col">
         {menuItems.map((item) => {
           const Icon = item.icon;
 
@@ -43,7 +43,9 @@ const Sidebar = () => {
               key={item.name}
               to={item.path}
               end={item.path === "/"}
-              className={({ isActive }) => `w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
+              className={({ isActive }) => `flex items-center justify-center
+              lg:justify-start gap-2 px-3 lg:px-4 py-3 rounded-lg text-sm 
+              font-medium transition ${
                 isActive
                   ? "bg-indigo-50 text-indigo-600"
                   : "text-slate-500 hover:bg-slate-50"
