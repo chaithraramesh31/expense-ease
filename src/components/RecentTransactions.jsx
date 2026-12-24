@@ -1,10 +1,7 @@
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
-import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
-const RecentTransactions = () => {
-  const transactions = useSelector((state) => state.transactions.transactions);
-
+const RecentTransactions = ({ transactions}) => {
   const recentTransactions = [...transactions]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 5);
@@ -22,6 +19,11 @@ const RecentTransactions = () => {
       </div>
 
       <div className="space-y-5">
+        {recentTransactions.length === 0 && (
+          <p className="py-8 text-center text-sm text-slate-400">
+            No transactions recorded for this month.
+          </p>
+        )}
         {recentTransactions.map((transaction) => {
           const isIncome = transaction.type === "income";
 

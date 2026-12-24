@@ -14,7 +14,7 @@ const SummaryCard = ({ title, amount, icon: Icon, color }) => {
       </h3>
 
       <p className="text-xs text-slate-400 mt-2">
-        This month
+        Selected month
       </p>
     </div>
   );
