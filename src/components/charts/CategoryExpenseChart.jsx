@@ -6,21 +6,21 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const COLORS = [
-  "#6366f1",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#3b82f6",
-  "#8b5cf6",
-  "#ec4899",
-];
+const categoryColors = {
+  Food: "#6366f1",
+  Shopping: "#f59e0b",
+  Travel: "#10b981",
+  Bills: "#ef4444",
+  Entertainment: "#8b5cf6",
+  Health: "#3b82f6",
+  Other: "#ec4899",
+};
 
 const CategoryExpenseChart = ({ data }) => {
   const chartData = data.map((item, index) => {
     return {
       ...item,
-      fill: COLORS[index % COLORS.length],
+      fill: categoryColors[item.category] || categoryColors.Other,
     };
   });
 
