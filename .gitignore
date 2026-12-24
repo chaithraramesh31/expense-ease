@@ -12,6 +12,18 @@ dist
 dist-ssr
 *.local
 
+# Testing
+coverage/
+.vitest/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Deployment configuration
+.vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
